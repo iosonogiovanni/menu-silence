@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILENCE - Menù Ufficiale</title>
+    <!-- FontAwesome per Icone -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Link al file di stile esterno -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRA DI NAVIGAZIONE FISSA SUPERIORE -->
+    <header>
+        <div class="header-container">
+            <!-- Logo / Nome -->
+            <div class="logo-wrapper">
+                <img src="logo-black.jpg" alt="SILENCE" class="logo-img-header" />
+                <span class="subtitle">Bari · Via Amendola, 33</span>
+            </div>
+            
+            <!-- Barra di ricerca rapida -->
+            <div class="search-wrapper">
+                <span class="search-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input 
+                    type="text" 
+                    id="menuSearch" 
+                    placeholder="Cerca birra, cocktail, vino..." 
+                    class="search-input"
+                    onkeyup="filterMenu()"
+                />
+            </div>
+        </div>
+
+        <!-- Categorie Swipeable -->
+        <nav class="categories-bar">
+            <div class="categories-inner" id="navCategories">
+                <button onclick="scrollToSection('alla-spina')" class="category-tab">Alla Spina</button>
+                <button onclick="scrollToSection('in-bottiglia')" class="category-tab">In Bottiglia</button>
+                <button onclick="scrollToSection('stuzzicheria')" class="category-tab">Stuzzicheria</button>
+                <button onclick="scrollToSection('appetizer')" class="category-tab">Appetizer</button>
+                <button onclick="scrollToSection('maxi-toast')" class="category-tab">Toast</button>
+                <button onclick="scrollToSection('dolci')" class="category-tab">Dolci</button>
+                <button onclick="scrollToSection('vini-rossi')" class="category-tab">Vini Rossi</button>
+                <button onclick="scrollToSection('vini-bianchi')" class="category-tab">Vini Bianchi</button>
+                <button onclick="scrollToSection('vini-rosati')" class="category-tab">Vini Rosati</button>
+                <button onclick="scrollToSection('bollicine')" class="category-tab">Bollicine</button>
+                <button onclick="scrollToSection('liquori')" class="category-tab">Liquori</button>
+                <button onclick="scrollToSection('cocktails')" class="category-tab">Cocktails</button>
+                <button onclick="scrollToSection('analcolici')" class="category-tab">Analcolici</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENUTO PRINCIPALE -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-badge">Benvenuti nel Vuoto decisionale</div>
+            <h1 class="hero-title-img-wrapper"><img src="logo-transparent.png" alt="SILENCE" class="hero-title-img" /></h1>
+            <p class="hero-subtitle">
+                "L'essere umano non è fatto per prendere delle decisioni. Lo dimostra il fatto che sei qui, davanti ad un MENU SILENCE."
+            </p>
+            
+            <!-- Il Decisore di Lele (Interattivo) -->
+            <div style="margin-top: 15px; padding-top: 20px; border-top: 1px solid #1a0307;">
+                <p style="font-size: 0.65rem; color: #a3a3a3; uppercase; letter-spacing: 0.15em; margin-bottom: 5px;">Troppa scelta? Lascia fare al gestore</p>
+                <button 
+                    onclick="openDecisionMaker()" 
+                    class="btn-brutal pulse-animation"
+                >
+                    <i class="fa-solid fa-dice-d20"></i> Decidi per me!
+                </button>
+            </div>
+
+            <!-- Immagine Bartender Posizionata in basso a destra -->
+            <img src="bartender.png" alt="Silence Bartender" class="bartender-badge" />
+        </section>
+
+        <!-- Filtri Rapidi Allergie/Tipologie -->
+        <div class="filters-wrapper">
+            <span class="filters-label">Filtri rapidi:</span>
+            <button onclick="toggleQuickFilter('gluten-free')" id="btn-filter-gluten" class="filter-btn">Senza Glutine</button>
+            <button onclick="toggleQuickFilter('lactose-free')" id="btn-filter-lactose" class="filter-btn">Senza Lattosio</button>
+            <button onclick="toggleQuickFilter('bio-organic')" id="btn-filter-bio" class="filter-btn">Bio / Organic</button>
+            <button onclick="resetFilters()" class="reset-btn">Azzera filtri</button>
+        </div>
+
+        <!-- Box per Nessun Risultato trovato -->
+        <div id="noResults" class="no-results-box">
+            <div class="no-results-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <p class="no-results-text">Nessun elemento corrisponde alla ricerca corrente.</p>
+        </div>
+
+        <!-- ================= SEZIONI MENU ================= -->
+
+        <!-- BIRRE ALLA SPINA -->
+        <section id="section-alla-spina" class="menu-section">
+            <div class="section-label">Birre alla spina</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="bitburger premium pils pilsner chiara germany spina">
+                    <div class="item-header">
+                        <h3 class="item-title">BITBURGER Premium Pils</h3>
+                        <span class="item-price">€3.50 (20cl) / €6.00 (40cl)</span>
+                    </div>
+                    <p class="item-description">Pilsner - Chiara - 4.8° · Germany</p>
+                </div>
+
+                <div class="menu-item" data-search="charles quint rouge belgian ale rossa belgium spina">
+                    <div class="item-header">
+                        <h3 class="item-title">CHARLES QUINT Rouge</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Belgian Ale - Rossa - 8.5° · Belgium · 33 CL</p>
+                </div>
+
+                <div class="menu-item" data-search="guinness draught irish stout scura ireland spina">
+                    <div class="item-header">
+                        <h3 class="item-title">GUINNESS Draught</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Irish Stout - Scura - 4.2° · Ireland · 50 CL</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- BIRRE IN BOTTIGLIA -->
+        <section id="section-in-bottiglia" class="menu-section">
+            <div class="section-label">Birre in bottiglia</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="bali vertiga session ipa lattina italy bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">BALI Vertiga <span class="item-tag tag-generic">Lattina</span></h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Session Ipa · 4.1° · Italy · 44 CL</p>
+                </div>
+
+                <div class="menu-item" data-search="pilsner urquell czech republic bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">PILSNER URQUELL</h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Pils · 4.4° · Czech Republic</p>
+                </div>
+
+                <div class="menu-item" data-search="tennent's super super lager scotland bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">TENNENT'S SUPER</h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Super Lager · 9.0° · Scotland</p>
+                </div>
+
+                <div class="menu-item" data-search="weihenstephaner vitus weizenbock germany bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">WEIHENSTEPHANER "Vitus"</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Weizenbock · 7.7° · Germany · 50 CL</p>
+                </div>
+
+                <div class="menu-item" data-search="augustiner edelstoff helles germany bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">AUGUSTINER EDELSTOFF</h3>
+                        <span class="item-price">€6.50</span>
+                    </div>
+                    <p class="item-description">Helles · 5.6° · Germany · 50 CL</p>
+                </div>
+
+                <div class="menu-item" data-tags="gluten-free" data-search="super 8 export pils senza glutine belgium gluten free bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">SUPER 8 EXPORT <span class="item-tag tag-gluten-free">Senza Glutine</span></h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Pils · 4.8° · Belgium</p>
+                </div>
+
+                <div class="menu-item" data-search="clausthaler analcolica keller germany bottiglia">
+                    <div class="item-header">
+                        <h3 class="item-title">CLAUSTHALER ANALCOLICA <span class="item-tag tag-generic">Analcolica</span></h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Keller · 0.0° · Germany</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- STUZZICHERIA -->
+        <section id="section-stuzzicheria" class="menu-section">
+            <div class="section-label">Stuzzicheria</div>
+            
+            <div class="section-grid grid-layout">
+                <div class="menu-item stuzzicheria-box" data-search="patatine chip stuzzicheria">
+                    <span class="stuzzicheria-title">Patatine</span>
+                    <span class="item-price">€1.00</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="cetriolini sott'aceto stuzzicheria">
+                    <span class="stuzzicheria-title">Cetriolini Sott'aceto</span>
+                    <span class="item-price">€1.00</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="arachidi noccioline stuzzicheria">
+                    <span class="stuzzicheria-title">Arachidi</span>
+                    <span class="item-price">€1.00</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="anacardi salati stuzzicheria">
+                    <span class="stuzzicheria-title">Anacardi Salati</span>
+                    <span class="item-price">€2.50</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="fave fritte stuzzicheria">
+                    <span class="stuzzicheria-title">Fave Fritte</span>
+                    <span class="item-price">€1.50</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="olive stuzzicheria">
+                    <span class="stuzzicheria-title">Olive</span>
+                    <span class="item-price">€1.50</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="taralli ai 5 cereali stuzzicheria">
+                    <span class="stuzzicheria-title">Taralli ai 5 Cereali</span>
+                    <span class="item-price">€2.00</span>
+                </div>
+                <div class="menu-item stuzzicheria-box" data-search="pistacchi stuzzicheria">
+                    <span class="stuzzicheria-title">Pistacchi</span>
+                    <span class="item-price">€2.50</span>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- APPETIZER -->
+        <section id="section-appetizer" class="menu-section">
+            <div class="section-label">Appetizer</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="carote con salsa cocktail appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Carote con salsa Cocktail</h3>
+                        <span class="item-price">€2.50</span>
+                    </div>
+                    <p class="item-description">Carote fresche tagliate a fiammifero servite con classica salsa cocktail.</p>
+                </div>
+
+                <div class="menu-item" data-search="tortillas nachos con salsa piccante appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Tortillas con salsa piccante</h3>
+                        <span class="item-price">€3.50</span>
+                    </div>
+                    <p class="item-description">Nachos di mais croccanti serviti con salsa rossa mediamente piccante.</p>
+                </div>
+
+                <div class="menu-item" data-search="speck a cubetti appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Speck a cubetti</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Un classico stuzzichino salato e saporito servito in comodi dadini.</p>
+                </div>
+
+                <div class="menu-item" data-search="mortadella a cubetti appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Mortadella a cubetti</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Cubetti di mortadella di prima scelta, profumata e invitante.</p>
+                </div>
+
+                <div class="menu-item" data-search="grana a cubetti parmigiano appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Grana a cubetti</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Pezzetti di formaggio Grana stagionato da gustare in abbinamento alle birre.</p>
+                </div>
+
+                <div class="menu-item" data-search="feta con olio origano pomodori secchi grecia appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Feta con olio, origano e pomodori secchi</h3>
+                        <span class="item-price">€4.00</span>
+                    </div>
+                    <p class="item-description">Formaggio Feta greco aromatizzato all'origano, olio EVO e pomodorini secchi sott'olio.</p>
+                </div>
+
+                <div class="menu-item" data-search="polpettine di soia salsa senape heinz vegetariano appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Polpettine di Soia con salsa Senape Heinz</h3>
+                        <span class="item-price">€4.00</span>
+                    </div>
+                    <p class="item-description">Polpettine vegetali saporite servite calde con senape.</p>
+                </div>
+
+                <div class="menu-item" data-search="alici del cantabrico acciughe pesce appetizer">
+                    <div class="item-header">
+                        <h3 class="item-title">Alici del Cantabrico (46 gr.)</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Pregiate alici carnose del Mar Cantabrico conservate in olio di oliva.</p>
+                </div>
+            </div>
+
+            <div class="section-note">
+                ⚠️ Comunicare preventivamente eventuali intolleranze o allergie al personale di sala.
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- MAXI TOAST -->
+        <section id="section-maxi-toast" class="menu-section">
+            <div class="section-label">Maxi Toast</div>
+            
+            <p style="font-size: 0.75rem; color: #ef4444; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px;">Prezzo unico: €6.00</p>
+
+            <div class="section-grid">
+                <div class="menu-item" data-tags="lactose-free" data-search="prosciutto cotto formaggio fontina maxi toast toast">
+                    <div class="item-header">
+                        <h3 class="item-title">Prosciutto Cotto e Formaggio Fontina</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Un grande classico farcito con prosciutto cotto selezionato e fontina senza lattosio.</p>
+                </div>
+
+                <div class="menu-item" data-tags="lactose-free" data-search="prosciutto cotto formaggio fontina cetriolo fresco senape toast">
+                    <div class="item-header">
+                        <h3 class="item-title">Prosciutto Cotto, Fontina, Cetriolo e Senape</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Maxi toast arricchito con fette di cetriolo fresco croccante e una spennellata di senape.</p>
+                </div>
+
+                <div class="menu-item" data-tags="lactose-free" data-search="melanzane zucchine grigliate formaggio fontina menta pomodori secchi vegetariano toast">
+                    <div class="item-header">
+                        <h3 class="item-title">Melanzane e Zucchine grigliate, Fontina, Menta e Pomodori secchi</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Alternativa vegetariana ricca di verdure grigliate, menta profumata, pomodori secchi e fontina.</p>
+                </div>
+
+                <div class="menu-item" data-tags="lactose-free" data-search="rape stufate formaggio fontina pomodori secchi toast">
+                    <div class="item-header">
+                        <h3 class="item-title">Rape stufate, Formaggio Fontina e Pomodori secchi</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Sapore locale con rape stufate pugliesi abbinate a fontina fondente e pomodori secchi.</p>
+                </div>
+
+                <div class="menu-item" data-tags="lactose-free" data-search="salame piccante formaggio fontina rape stufate toast">
+                    <div class="item-header">
+                        <h3 class="item-title">Salame Piccante, Formaggio Fontina e Rape stufate</h3>
+                        <span class="item-price">€6.00</span>
+                    </div>
+                    <p class="item-description">Toast dal gusto forte con salame piccante, rape stufate e fontina senza lattosio.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; padding: 15px; background: rgba(0,0,0,0.5); border: 1px solid #222; display: flex; flex-direction: column; gap: 8px;">
+                <p style="font-size: 0.75rem; color: #4ade80; font-weight: 700;">☑ Il formaggio utilizzato per farcire i nostri Toast è rigorosamente SENZA LATTOSIO.</p>
+                <p style="font-size: 0.75rem; color: #9ca3af; font-style: italic;">"☑ Se non vi bastano queste tre cacate, potete ordinare da mangiare in altri posti e consumare liberamente qui."</p>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- DOLCI -->
+        <section id="section-dolci" class="menu-section">
+            <div class="section-label">Dolci</div>
+            
+            <p style="font-size: 0.75rem; color: #ef4444; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px;">Prezzo unico: €4.00</p>
+
+            <div class="section-grid">
+                <div class="menu-item" data-search="mousse doppio cioccolato dolce dolci">
+                    <div class="item-header">
+                        <h3 class="item-title">Mousse Doppio Cioccolato</h3>
+                        <span class="item-price">€4.00</span>
+                    </div>
+                    <p class="item-description">Mousse vellutata al cioccolato fondente e cioccolato al latte.</p>
+                </div>
+
+                <div class="menu-item" data-search="cheesecake fantasy frutti di bosco caramello dolce dolci">
+                    <div class="item-header">
+                        <h3 class="item-title">Cheesecake Fantasy</h3>
+                        <span class="item-price">€4.00</span>
+                    </div>
+                    <p class="item-description">Una classica cheesecake guarnita a fantasia dello chef.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- VINI ROSSI -->
+        <section id="section-vini-rossi" class="menu-section">
+            <div class="section-label">Vini Rossi</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-tags="bio-organic" data-search="sellato primitivo dop bio tenuta viglione puglia biologico rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Sellato Primitivo DOP Bio <span class="item-tag tag-bio">BIO</span></h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Tenuta Viglione (Puglia) · 14° · Affinato 12 mesi in rovere. Aromi di frutti rossi, humus e mandorla amara.</p>
+                </div>
+
+                <div class="menu-item" data-search="oltreme tenute rubino puglia susumaniello rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Oltremè</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Tenute Rubino (Puglia) · 13,5° · Susumaniello. Note fresche di frutti rossi, elegante e persistente.</p>
+                </div>
+
+                <div class="menu-item" data-search="morso rosso susumaniello igp tenuta viglione puglia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Morso Rosso Susumaniello IGP</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Tenuta Viglione (Puglia) · 14,5° · Affinato in barrique. Ciliegia, violetta e oliva nera.</p>
+                </div>
+
+                <div class="menu-item" data-search="dogliani docg poderi luigi einaudi piemonte dolcetto rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Dogliani DOCG</h3>
+                        <span class="item-price">Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Poderi Luigi Einaudi (Piemonte) · 14° · Dolcetto. Sapore fresco, finale piacevolmente ammandorlato.</p>
+                </div>
+
+                <div class="menu-item" data-search="titta igt masseria cardillo basilicata aglianico primitivo rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Tittà IGT</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Masseria Cardillo (Basilicata) · 13,5° · Aglianico/Primitivo. Strutturato, sapido, affinato in barriques.</p>
+                </div>
+
+                <div class="menu-item" data-search="teresa manara cantele puglia negroamaro rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Teresa Manara</h3>
+                        <span class="item-price">Bottiglia €26.00</span>
+                    </div>
+                    <p class="item-description">Cantele (Puglia) · 14° · Negroamaro. Deciso, speziato, sensibilmente fine.</p>
+                </div>
+
+                <div class="menu-item" data-search="madrigale consorzio vini manduria puglia primitivo rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Madrigale</h3>
+                        <span class="item-price">Calice €6.00 / Bottiglia €25.00</span>
+                    </div>
+                    <p class="item-description">Consorzio Vini Manduria (Puglia) · 15° · Primitivo di Manduria. Confettura di frutti rossi, cacao dolce.</p>
+                </div>
+
+                <div class="menu-item" data-search="cabernet sauvignon doc cantina tramin trentino rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Cabernet Sauvignon DOC</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Cantina Tramin (Trentino) · 13° · Sapore pieno con cenni di cioccolato e peperoni verdi.</p>
+                </div>
+
+                <div class="menu-item" data-search="merlot doc cantina tramin trentino rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Merlot DOC</h3>
+                        <span class="item-price">Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Cantina Tramin (Trentino) · 13,5° · Ciliegio selvatico, corposo e tannico.</p>
+                </div>
+
+                <div class="menu-item" data-search="lagrein doc san michele appiano trentino alto adige rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Lagrein DOC</h3>
+                        <span class="item-price">Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">San Michele Appiano · 14° · Morbido, speziato, di medio corpo.</p>
+                </div>
+
+                <div class="menu-item" data-search="t cuvee rosso cantina tramin trentino alto adige merlot pinot nero rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">T Cuvée Rosso</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cantina Tramin · 12,5° · Merlot/Pinot Nero. Fresco, elegante e fruttato.</p>
+                </div>
+
+                <div class="menu-item" data-search="vigna pedale castel del monte docg puglia nero di troia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Vigna Pedale</h3>
+                        <span class="item-price">Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">Contrada Pedale (Puglia) · 13° · Nero di Troia. Gusto pieno, note speziate avvolgenti.</p>
+                </div>
+
+                <div class="menu-item" data-search="campofiorin ripasso masi veneto corvina rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Campofiorin (Ripasso)</h3>
+                        <span class="item-price">Bottiglia €25.00</span>
+                    </div>
+                    <p class="item-description">Masi (Veneto) · 13° · Corvina, Rondinella, Molinara. Ricco di ciliegia matura e spezie.</p>
+                </div>
+
+                <div class="menu-item" data-search="le volte dell'ornellaia toscana merlot sangiovese rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Le Volte dell'Ornellaia</h3>
+                        <span class="item-price">Bottiglia €40.00</span>
+                    </div>
+                    <p class="item-description">Cantine dell'Ornellaia (Toscana) · 14° · Merlot, Sangiovese, Cabernet. Trama tannica setosa.</p>
+                </div>
+
+                <div class="menu-item" data-search="syrah cusumano sicilia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Syrah</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cusumano (Sicilia) · 13,5° · Frutti rossi intensi, persistente e giustamente tannico.</p>
+                </div>
+
+                <div class="menu-item" data-search="lirica consorzio vini manduria puglia primitivo di manduria rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Lirica</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Consorzio Vini Manduria (Puglia) · 14° · Primitivo di Manduria. Sentori di spezie dolci e legno.</p>
+                </div>
+
+                <div class="menu-item" data-search="maccone primitivo puglia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Maccone Primitivo</h3>
+                        <span class="item-price">Calice €6.00 / Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">Maccone (Puglia) · 15,5° · Amarena e susina, morbido al palato.</p>
+                </div>
+
+                <div class="menu-item" data-search="vereto rosso dop negroamaro agricole vallone puglia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Vereto Rosso D.O.P.</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Agricole Vallone (Puglia) · 13,5° · Negroamaro. Sentori speziati e balsamici, equilibrato.</p>
+                </div>
+
+                <div class="menu-item" data-search="blauburgunder san michele appiano alto adige pinot nero rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Blauburgunder</h3>
+                        <span class="item-price">Bottiglia €25.00</span>
+                    </div>
+                    <p class="item-description">San Michele Appiano (Alto Adige) · 13,5° · Pinot Nero. Elegante, fruttato e speziato.</p>
+                </div>
+
+                <div class="menu-item" data-tags="bio-organic" data-search="aglianico igt bio cantine polvanera puglia biologico rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Aglianico IGT Bio <span class="item-tag tag-bio">BIO</span></h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cantine Polvanera (Puglia) · 14,5° · Mora, liquirizia, cuoio. Austero e persistente.</p>
+                </div>
+
+                <div class="menu-item" data-search="borgo lucano masseria cardillo basilicata aglianico rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Borgo Lucano</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Masseria Cardillo (Basilicata) · 13° · Aglianico. Rosso rubino con piacevoli note fruttate.</p>
+                </div>
+
+                <div class="menu-item" data-search="doline nero di troia igp colli della murgia puglia rosso vini rossi">
+                    <div class="item-header">
+                        <h3 class="item-title">Doline Nero di Troia IGP</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Colli della Murgia (Puglia) · 14° · Floreale, speziato con cenni di liquirizia.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; padding: 15px; border: 1px solid #7f1d1d; text-align: center; font-style: italic; font-size: 0.85rem; color: #ef4444;">
+                "Un bicchiere di vino è buono per la salute, il resto della bottiglia è buono per il morale."
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- VINI BIANCHI -->
+        <section id="section-vini-bianchi" class="menu-section">
+            <div class="section-label">Vini Bianchi</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="chardonnay doc bottega vinai cavit trentino bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Chardonnay DOC Bottega Vinai</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cavit (Trentino) · 13° · Mela gialla, albicocca, pasticceria. Avvolgente.</p>
+                </div>
+
+                <div class="menu-item" data-search="pinot grigio bottega vinai cavit trentino bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Pinot Grigio Bottega Vinai</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cavit (Trentino) · 13,5° · Elegante, fresco, leggermente acidulo.</p>
+                </div>
+
+                <div class="menu-item" data-search="sauvignon doc docg bottega vinai cavit trentino bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Sauvignon DOC Bottega Vinai</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cavit (Trentino) · 12,5° · Sambuco, foglia di fico e pompelmo. Sapore asciutto.</p>
+                </div>
+
+                <div class="menu-item" data-search="bergspiel riesling doc st paul trentino bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Bergspiel Riesling DOC</h3>
+                        <span class="item-price">Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">St. Paul (Trentino) · 12,5° · Scorza di lime, timo, melone bianco.</p>
+                </div>
+
+                <div class="menu-item" data-search="justina gewurztraminer doc st paul trentino bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Justina Gewurztraminer DOC</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">St. Paul (Trentino) · 14,5° · Frutti esotici, cannella, noce moscata.</p>
+                </div>
+
+                <div class="menu-item" data-tags="bio-organic" data-search="falanghina maioliche igp bio puglia tenute viglione biologico bianco vini bianchi">
+                    <div class="item-header">
+                        <h3 class="item-title">Falanghina Maioliche IGP Bio <span class="item-tag tag-bio">BIO</span></h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Tenute Viglione (Puglia) · 12,5° · Aromatico, fresco, morbido, affinato in acciaio.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- VINI ROSATI -->
+        <section id="section-vini-rosati" class="menu-section">
+            <div class="section-label">Vini Rosati</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="calafuria negroamaro rosato salento tormaresca puglia vini rosati rosato">
+                    <div class="item-header">
+                        <h3 class="item-title">Calafuria Negroamaro Rosato</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €20.00</span>
+                    </div>
+                    <p class="item-description">Tormaresca (Puglia) · 12° · Sentori di melograno, fragola e pompelmo rosa. Fresco e sapido.</p>
+                </div>
+
+                <div class="menu-item" data-search="kreos rosato susumaniello salento tenute rubino puglia vini rosati rosato">
+                    <div class="item-header">
+                        <h3 class="item-title">Kreos Rosato</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Tenute Rubino (Puglia) · 13° · Susumaniello. Note floreali di rosa e fruttate di ciliegia. Rotondo al palato.</p>
+                </div>
+
+                <div class="menu-item" data-search="tramari rose primitivo salento san marzano puglia vini rosati rosato">
+                    <div class="item-header">
+                        <h3 class="item-title">Tramari Rosé</h3>
+                        <span class="item-price">Bottiglia €18.00</span>
+                    </div>
+                    <p class="item-description">Cantine San Marzano (Puglia) · 12,5° · Primitivo. Elegante e leggero con sentori di ciliegia selvatica e lampone.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- BOLLICINE -->
+        <section id="section-bollicine" class="menu-section">
+            <div class="section-label">Bollicine</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="jeio valdobbiadene prosecco superiore brut bisol veneto bollicine spumante">
+                    <div class="item-header">
+                        <h3 class="item-title">Jeio Prosecco Superiore Brut</h3>
+                        <span class="item-price">Calice €5.00 / Bottiglia €22.00</span>
+                    </div>
+                    <p class="item-description">Bisol (Veneto) · 11,5° · Glera. Note di mela verde, pera e fiori di campo. Fresco e vivace.</p>
+                </div>
+
+                <div class="menu-item" data-search="franciacorta cuvee royale marchese antinori tenuta montenisa lombardia bollicine spumante docg">
+                    <div class="item-header">
+                        <h3 class="item-title">Franciacorta Cuvée Royale</h3>
+                        <span class="item-price">Bottiglia €38.00</span>
+                    </div>
+                    <p class="item-description">Marchese Antinori (Lombardia) · 12,5° · Chardonnay, Pinot Nero, Pinot Bianco. Crosta di pane, pesca bianca e lieviti.</p>
+                </div>
+
+                <div class="menu-item" data-search="ferrari maximum blanc de blancs trentodoc trentino bollicine spumante brut">
+                    <div class="item-header">
+                        <h3 class="item-title">Ferrari Maximum Blanc de Blancs</h3>
+                        <span class="item-price">Bottiglia €35.00</span>
+                    </div>
+                    <p class="item-description">Ferrari (Trentino) · 12,5° · Chardonnay. Profumo intenso di mela matura, fiori bianchi e fragrante nota di lievito.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- LIQUORI -->
+        <section id="section-liquori" class="menu-section">
+            <div class="section-label">Liquori</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="vecchio amaro del capo calabria liquore amaro liquori">
+                    <div class="item-header">
+                        <h3 class="item-title">Vecchio Amaro del Capo</h3>
+                        <span class="item-price">€3.50</span>
+                    </div>
+                    <p class="item-description">Classico liquore d'erbe calabrese servito ghiacciato.</p>
+                </div>
+
+                <div class="menu-item" data-search="jagermeister amaro erbe germania liquore liquori">
+                    <div class="item-header">
+                        <h3 class="item-title">Jägermeister</h3>
+                        <span class="item-price">€3.50</span>
+                    </div>
+                    <p class="item-description">Celebre amaro tedesco a base di 56 erbe e spezie.</p>
+                </div>
+
+                <div class="menu-item" data-search="grappa bianca morbida distillato liquori">
+                    <div class="item-header">
+                        <h3 class="item-title">Grappa Bianca</h3>
+                        <span class="item-price">€4.00</span>
+                    </div>
+                    <p class="item-description">Distillato classico dal sapore intenso e asciutto.</p>
+                </div>
+
+                <div class="menu-item" data-search="limoncello liquore limone liquori">
+                    <div class="item-header">
+                        <h3 class="item-title">Limoncello</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Dolce liquore artigianale alle scorze di limone.</p>
+                </div>
+
+                <div class="menu-item" data-search="sambuca molinari liquore anice liquori">
+                    <div class="item-header">
+                        <h3 class="item-title">Sambuca Molinari</h3>
+                        <span class="item-price">€3.50</span>
+                    </div>
+                    <p class="item-description">Liquore dolce all'anice stellato servito con la classica "mosca" (chicco di caffè).</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- COCKTAILS -->
+        <section id="section-cocktails" class="menu-section">
+            <div class="section-label">Cocktails</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="silence mule special signature cocktail gin ginger beer cetriolo lime cocktails">
+                    <div class="item-header">
+                        <h3 class="item-title">Silence Mule <span class="item-tag tag-generic">Special</span></h3>
+                        <span class="item-price">€8.00</span>
+                    </div>
+                    <p class="item-description">Gin premium, estratto fresco di cetriolo, succo di lime, sciroppo di zucchero e ginger beer.</p>
+                </div>
+
+                <div class="menu-item" data-search="negroni classico vermouth rosso campari gin cocktails">
+                    <div class="item-header">
+                        <h3 class="item-title">Negroni</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Gin, Campari Bitter e Vermouth Rosso. Guarnito con fetta d'arancia.</p>
+                </div>
+
+                <div class="menu-item" data-search="gin tonic lemon premium cocktails">
+                    <div class="item-header">
+                        <h3 class="item-title">Gin Tonic / Lemon</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Gin di linea servito con Acqua Tonica premium o Lemon Soda.</p>
+                </div>
+
+                <div class="menu-item" data-search="spritz aperol campari bollicine soda cocktails">
+                    <div class="item-header">
+                        <h3 class="item-title">Spritz (Aperol o Campari)</h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Prosecco, Aperol o Campari, splash di soda e fetta d'arancia.</p>
+                </div>
+
+                <div class="menu-item" data-search="moscow mule vodka ginger beer lime cocktails">
+                    <div class="item-header">
+                        <h3 class="item-title">Moscow Mule</h3>
+                        <span class="item-price">€7.00</span>
+                    </div>
+                    <p class="item-description">Vodka, succo di lime fresco e ginger beer speziata al profumo di menta.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+        <!-- ANALCOLICI -->
+        <section id="section-analcolici" class="menu-section">
+            <div class="section-label">Analcolici</div>
+            
+            <div class="section-grid">
+                <div class="menu-item" data-search="virgin mojito menta lime soda zucchero analcolico analcolici">
+                    <div class="item-header">
+                        <h3 class="item-title">Virgin Mojito</h3>
+                        <span class="item-price">€5.00</span>
+                    </div>
+                    <p class="item-description">Lime a pezzi, zucchero di canna, foglie di menta fresca, pestati e colmati con ginger ale.</p>
+                </div>
+
+                <div class="menu-item" data-search="crodino aperitivo analcolico analcolici">
+                    <div class="item-header">
+                        <h3 class="item-title">Crodino</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Il classico aperitivo analcolico biondo italiano, servito con ghiaccio e arancia.</p>
+                </div>
+
+                <div class="menu-item" data-search="coca cola fanta sprite lemon soda lattina bibita analcolici">
+                    <div class="item-header">
+                        <h3 class="item-title">Bibite in lattina (Coca Cola, Fanta, Sprite)</h3>
+                        <span class="item-price">€3.00</span>
+                    </div>
+                    <p class="item-description">Lattina da 33 CL servita con fetta di limone e ghiaccio.</p>
+                </div>
+
+                <div class="menu-item" data-search="acqua minerale naturale frizzante analcolici">
+                    <div class="item-header">
+                        <h3 class="item-title">Acqua Minerale (Naturale / Frizzante)</h3>
+                        <span class="item-price">€2.00</span>
+                    </div>
+                    <p class="item-description">Bottiglia in vetro da 75 CL.</p>
+                </div>
+            </div>
+
+            <div class="section-footer-link">
+                <button onclick="scrollToTop()" class="back-to-top-btn"><i class="fa-solid fa-arrow-up-to-line"></i> Torna in cima</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INTERFACCIA DEL DECISORE CASUALE (MODALE) -->
+    <div class="modal-overlay" id="decisionModal">
+        <div class="modal-content">
+            <button onclick="closeDecisionMaker()" class="modal-close"><i class="fa-solid fa-xmark"></i></button>
+            <h2 class="modal-title" id="modalTitle">Interrogando il Vuoto...</h2>
+            <div class="modal-desc">Verdetto del Decisore di Lele</div>
+            <div class="modal-result-card" id="modalResultCard">
+                <!-- Verrà popolato dinamicamente via JS -->
+            </div>
+            <div class="modal-actions">
+                <button onclick="openDecisionMaker()" class="btn-brutal" style="flex: 1; margin-top: 0; background: #991b1b; color: #fff; border-color: #fff;"><i class="fa-solid fa-rotate-right"></i> Riprova</button>
+                <button onclick="closeDecisionMaker()" class="btn-brutal" style="flex: 1; margin-top: 0; background: #000; color: #fff; border-color: #333;">Accetto</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Collegamento al codice logico JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
