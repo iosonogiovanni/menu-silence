@@ -1,5 +1,6 @@
 let currentTagFilter = null;
 let currentSearchQuery = "";
+let selectedDecisionType = null;
 
 // Initialize page
 document.addEventListener("DOMContentLoaded", () => {
@@ -146,7 +147,7 @@ const leleComments = {
     "WEIHENSTEPHANER \"Vitus\"": "Weizenbock. Se volevi un pasto completo liquido lo dovevi dire prima. Praticamente pane liquido a 7.7 gradi.",
     "AUGUSTINER EDELSTOFF": "Helles tedesca classica. La scelta di chi non vuole sbagliare, ma nemmeno farsi notare. Un perfetto grigio burocratico.",
     "SUPER 8 EXPORT": "Senza glutine. Perché il tuo colon merita rispetto, ma il tuo fegato decisamente no.",
-    "CLAUSTHALER": "Birra analcolica. Seriamente? Sei venuto al Silence per bere dell'acqua aromatizzata al luppolo? Deludente.",
+    "CLAUSTHALER ANALCOLICA": "Birra analcolica. Seriamente? Sei venuto al Silence per bere dell'acqua aromatizzata al luppolo? Deludente.",
     // Stuzzicheria
     "Patatine": "Patatine da un euro. Il budget stasera è ridotto all'osso, vedo.",
     "Cetriolini Sott'aceto": "Cetriolini. La scelta di chi ha gusti molto particolari, o di chi vuole far scappare il proprio partner stasera.",
@@ -167,15 +168,15 @@ const leleComments = {
     "Alici del Cantabrico (46 gr.)": "46 grammi di alici a 6 euro. Praticamente le stai pagando più dell'oro, ma ehi, la qualità si paga.",
     // Toast
     "Prosciutto Cotto e Formaggio Fontina": "Il toast base. La scelta di chi ha la fantasia culinaria di un sasso.",
-    "Prosciutto Cotto, Fontina, Cetriolo e Senape": "Cetriolo caldo nel toast? Sei un vero anarchico del gusto, o semplicemente non hai papille gustative.",
-    "Melanzane e Zucchine grigliate, Fontina, Menta e Pomodori secchi": "Verdure nel toast. Lele ti sta guardando malissimo in questo momento.",
+    "Prosciutto Cotto, Formaggio Fontina, Cetriolo fresco e Senape": "Cetriolo caldo nel toast? Sei un vero anarchico del gusto, o semplicemente non hai papille gustative.",
+    "Melanzane e Zucchine grigliate, Formaggio Fontina, Menta e Pomodori secchi": "Verdure nel toast. Lele ti sta guardando malissimo in questo momento.",
     "Rape stufate, Formaggio Fontina e Pomodori secchi": "Rape stufate e fontina. Un esperimento pugliese-valdostano che solo a Bari potevamo inventare.",
     "Salame Piccante, Formaggio Fontina e Rape stufate": "Salame piccante e rape stufate. Domani il tuo stomaco presenterà formale denuncia.",
     // Dolci
     "Mousse Doppio Cioccolato": "Doppio cioccolato. Perché una sola dose di sensi di colpa non ti bastava.",
     "Cheesecake Fantasy": "La fantasia dello chef. Traduzione: quello che era rimasto in frigo assemblato con del caramello sopra.",
     // Rossi
-    "Sellato Primitivo DOP": "Primitivo biologico. Almeno se domani hai il mal di testa, sai che è naturale e certificato.",
+    "Sellato Primitivo DOP Bio": "Primitivo biologico. Almeno se domani hai il mal di testa, sai che è naturale e certificato.",
     "Oltremè": "Susumaniello. Un nome difficile per dire che volevi fare il figo ordinando qualcosa che non sia il solito Primitivo.",
     "Morso Rosso Susumaniello IGP": "Morso Rosso. Attento che il morso te lo dà Lele sul portafoglio se continui a ordinare bottiglie.",
     "Dogliani DOCG": "Dolcetto piemontese. Sei a Bari e ordini un vino del Piemonte? Un po' di sano campanilismo no?",
@@ -194,7 +195,7 @@ const leleComments = {
     "Maccone Primitivo": "15,5 gradi. Praticamente carburante per razzi, ma con un retrogusto di amarena.",
     "Vereto Rosso D.O.P.": "Negroamaro classico. Il vino da battaglia, ma elegante. Un po' come te stasera.",
     "Blauburgunder": "Pinot Nero. Leggero ed elegante. Forse troppo elegante per questo locale.",
-    "Aglianico IGT": "Aglianico bio. Sentori di cuoio e fumo. Praticamente profuma di giacca da motociclista bagnata.",
+    "Aglianico IGT Bio": "Aglianico bio. Sentori di cuoio e fumo. Praticamente profuma di giacca da motociclista bagnata.",
     "Borgo Lucano": "Un aglianico base. La scelta di chi vuole spendere il giusto senza farsi troppe domande.",
     "Doline Nero di Troia IGP": "Nero di Troia con sentori di liquirizia. Ottimo per rinfrescare l'alito... o peggiorarlo.",
     // Bianchi
@@ -203,32 +204,101 @@ const leleComments = {
     "Sauvignon DOC Bottega Vinai": "Sauvignon. Sentori di pompelmo e foglia di fico. Praticamente una macedonia alcolica.",
     "Bergspiel Riesling DOC": "Riesling. Il vino acido preferito dai sommelier hipster. Preparati a stringere i denti.",
     "Justina Gewurztraminer DOC": "Gewurztraminer. Profumatissimo e dolce. Praticamente un profumo da donna in formato liquido.",
-    "Falanghina Maioliche IGP": "Falanghina pugliese bio. Ottimo per farti credere che bere bianco d'estate sia una scelta matura.",
+    "Falanghina Maioliche IGP Bio Puglia": "Falanghina pugliese bio. Ottimo per farti credere che bere bianco d'estate sia una scelta matura.",
     // Rosati
-    "Calafuria Negroamaro Rosato": "Calafuria. Il rosato preferito dalle comitive di ragazze e da chi vuole fare foto su Instagram.",
-    "Kreos Rosato": "Susumaniello rosato. Per chi vuole il rosato ma vuole comunque fare l'alternativo.",
-    "Tramari Rosé": "Rosé leggero. Ottimo per rinfrescarti mentre cerchi di capire cosa stai facendo della tua vita stasera.",
+    "Morso Rosa Susumaniello IGP": "Un rosato pugliese. Ottimo se non volevi bere un rosso ma avevi comunque voglia di spendere soldi.",
+    "Calarosa Nero di Troia Rosato IGP": "Rosato di Nero di Troia. Se volevi della freschezza dovevi ordinare un ghiacciolo, ma ehi, la bottiglia fa scena.",
+    "Bacche Rosa Masseria Cardillo": "Cerasuolo lucano. Colore rosa ciliegia, sapore di fragola. Praticamente uno sciroppo per bambini ma a 13 gradi.",
+    "\"Minimo\" IGT": "Minimo di nome e di fatto. Minimo sforzo per Lele nel consigliartelo.",
     // Bollicine
-    "Jeio Prosecco Superiore Brut": "Prosecco. Perché stasera c'è da festeggiare qualcosa, tipo il fatto che sei sopravvissuto a un'altra giornata.",
-    "Franciacorta Cuvée Royale": "Franciacorta da 38 euro. O hai appena ottenuto un aumento, o stai cercando disperatamente di impressionare qualcuno.",
-    "Ferrari Maximum Blanc de Blancs": "Spumante Ferrari. La scelta patriottica per brindare alla tua imminente povertà.",
+    "Blanquette de Limoux Brut-Carte Noire AOP": "Spumante francese. Perché per festeggiare ti serviva il tocco d'oltralpe, anche se siamo in via Amendola.",
+    "Cremant de Limoux Brut Rosè AOP": "Cremant rosato. Ottimo per fare brindisi eleganti prima di finire a cantare cori da stadio.",
+    "Prosecco Extra Dry Bedin": "Il prosecco classico. Il re delle serate sprecate, ma almeno ha un perlage finissimo.",
+    // Liquorosi
+    "Porto Rosso/Bianco": "Porto. La scelta di chi vuole concludere la serata con un carico di zuccheri e alcol, o di chi si crede un lord inglese dell'800.",
+    "Moscato di Trani": "Moscato dolce pugliese. Perfetto per attirare le api o per appiccicarti la bocca.",
+    "Passito di Pantelleria": "Passito siciliano. Ricco di aromi di fichi e sole. Ottimo per viaggiare con la mente mentre Lele prepara il conto.",
+    "Zibibbo": "Zibibbo. Il nome fa ridere, ma dopo il terzo bicchiere riderai per motivi completamente diversi.",
     // Liquori
-    "Vecchio Amaro del Capo": "Amaro del Capo ghiacciato. La scelta standard per digerire la pizza di ieri o il tuo senso di colpa.",
-    "Jägermeister": "Jäger. Preparati a risvegliarti domattina senza alcun ricordo delle ultime tre ore.",
-    "Grappa Bianca": "Grappa bianca. Praticamente alcol etilico puro per disinfettare lo stomaco.",
-    "Limoncello": "Limoncello. Il digestivo dei nonni, ma fa sempre il suo dovere.",
-    "Sambuca Molinari": "Sambuca. Dolce e forte. Ottimo se vuoi l'alito all'anice e lo stomaco in fiamme.",
+    "Amaro e Limoncello": "Limoncello o Amaro classico. Il fine pasto dei campioni... o di chi ha mangiato troppo fritto.",
+    "Mirto di Sardegna": "Mirto sardo. Profuma di vacanze a Olbia, ma ti riporta dritto alla realtà di Bari.",
+    "Sambuca": "Sambuca. Dolce e forte. Ottimo se vuoi l'alito all'anice e lo stomaco in fiamme.",
+    "Grappa Bianca/Barrique": "Grappa. Se volevi sciogliere il grasso dello speck, questa è praticamente benzina verde.",
+    "Anima Nera (Liquore alla liquirizia)": "Liquore alla liquirizia nero come il tuo futuro se continui a bere così.",
+    "OUZO (Grecia)": "Ouzo greco. Sa di anice e decisioni sbagliate prese in vacanza.",
+    "LIQUORE 43": "Liquore 43 spagnolo. Dolce, vanigliato e misterioso. Come la tua presenza stasera.",
+    "Baileys": "Crema di whisky. Praticamente latte e nesquik alcolico. Adatto a chi non ama il sapore dell'alcol vero.",
+    "Pastis": "Pastis francese. Profumo intenso di anice. Diventerai subito il miglior amico dei vecchietti al bar.",
+    "Irish Mist": "Liquore al miele e whisky irlandese. Dolce e ingannevole, proprio come chi te lo consiglia.",
+    "Drambuie": "Whisky al miele ed erbe scozzesi. La scelta di chi vuole sentirsi nobile in mezzo al frastuono.",
+    "Grand Marnier": "Cognac all'arancia. Classico ed elegante, ottimo per fingere di essere a Parigi.",
+    "Southern Comfort": "Southern Comfort americano. Whiskey aromatizzato alla frutta. Dolcissimo, preparati alla carie.",
+    "Kahlúa": "Liquore al caffè. Perfetto se hai sonno ma vuoi comunque continuare a bere.",
+    "Calvados": "Acquavite di mele francese. Un bicchiere di mele alcoliche per farti credere sano.",
+    "Armagnac": "Distillato francese pregiato. Per intenditori, o per chi vuole semplicemente spendere 5 euro con dignità.",
+    "Amaretto di Saronno": "Amaretto. Dolce e profumato di mandorle. Ottimo per accompagnare le chiacchiere.",
+    "Assenzio": "Assenzio. Se vedi la fata verde, salutamela. E ricordati di pagare prima di svenire.",
+    "Cognac": "Cognac francese. Per riflettere sui tuoi errori esistenziali riscaldando il bicchiere con le mani.",
+    "Brandy": "Brandy classico. Il digestivo dei film polizieschi anni '70.",
+    "Vodka": "Vodka liscia fredda. Per spegnere l'ultimo neurone rimasto attivo.",
+    "Rum": "Rum liscio. Ottimo se sogni i Caraibi ma sei bloccato a Bari.",
+    "Rum Invecchiati": "Rum invecchiato. Da sorseggiare lentamente con del cioccolato... che ovviamente non abbiamo.",
+    "Whisky e Bourbon": "Whisky liscio. Ideale per sentirsi duri e puri mentre si guarda il vuoto.",
+    "Classic Malt": "Single malt scozzese. Un sorso di torba e pioggia delle Highlands.",
+    "NIKKA (Whisky Giapponese)": "Whisky Nikka giapponese. Perché stasera vuoi fare il raffinato internazionale.",
     // Cocktails
-    "Silence Mule": "Il cocktail speciale del locale. Se non ti piace, non ti lamentare con Lele, ti avevamo avvertito che era speciale.",
+    "Gin Tonic": "Il drink più noioso della storia, ma almeno non si può sbagliare... spero.",
+    "Vodka Tonic": "Vodka e tonica. Praticamente dell'acqua frizzante con un retrogusto di rimpianto.",
+    "Vodka Lemon": "Vodka e lemon. La scelta del sabato sera universitario per dimenticare gli esami.",
     "Negroni": "Negroni. Forte, amaro e deciso. Il cocktail di chi non ha paura di farsi del male.",
-    "Gin Tonic / Lemon": "Gin Tonic. Il drink più noioso della storia, ma almeno non si può sbagliare... spero.",
-    "Spritz (Aperol o Campari)": "Spritz a 5 euro. La scelta economica per fare l'aperitivo tardivo e sentirsi a Milano.",
+    "Negroni Sbagliato": "Negroni Sbagliato. Spumante al posto del gin. Meno forte, più bollicine, stessa delusione finale.",
+    "Negroski": "Negroski. Il Negroni con la vodka. Per chi trova il gin troppo profumato e preferisce le maniere forti.",
+    "Americano": "Americano. Il padre del Negroni. Più leggero, ma fa comunque il suo dovere.",
+    "Spritz": "Spritz. Aperol o Campari? Scegli in fretta che Lele non ha tempo da perdere con gli indecisi dello spritz.",
+    "Cuba Libre": "Cuba Libre. Rum e cola con una spruzzata di lime. Semplice, dolce, ed estremamente efficace.",
+    "Cocktail Martini": "Martini dry. Molto James Bond, peccato che tu non sia in smoking ma in maglietta stropicciata.",
+    "Manhattan": "Manhattan. Whisky e vermouth rosso. Ti senti a New York, ma sei sempre in via Amendola.",
+    "Old Fashioned": "Old Fashioned. Zucchero, angostura e bourbon. Il drink dei veri tradizionalisti nostalgici.",
+    "God Mother": "Vodka e amaretto. Dolce ma letale. Ottimo per farti coccolare dall'alcol.",
+    "God Father": "Whisky e amaretto. Il drink preferito dei padrini cinematografici.",
+    "Blowjob": "Bourbon, menta e lime. Il nome è un programma, ma Lele consiglia di concentrarsi sul sapore.",
+    "Sole": "Southern Comfort e lemonsoda. Dolce e fresco, un raggio di sole nella nebbia della tua mente.",
+    "Snatch": "Southern Comfort, arancia, ananas, fragola e cocco. Praticamente un frullato tropicale alcolico.",
+    "Bloody Mary": "Succo di pomodoro, vodka e tabasco. Praticamente un gazpacho alcolico. Chi è che ordina una zuppa al bar?",
+    "Vivienne": "Assenzio e ginger ale. Molto chic, molto bohémien, molto probabile che domani non ti svegli.",
+    "Kodeina": "Campari, Porto e Bianco Sarti. Nome inquietante, sapore micidiale. Ottimo per anestetizzare i pensieri.",
+    "Tommasois 1981": "Bourbon, arancia, rosmarino e ginger ale. Un drink complesso e speziato, per palati esigenti.",
+    "Canadianbrooklyn": "Campari, Canadian Club e Rosso Antico. Un ponte tra Italia e Canada ad alta gradazione.",
+    "Burbero": "Gin, cannella e ginger beer. Un drink speziato e dal carattere spigoloso, proprio come Lele.",
+    "Eclipse": "Gin, triple sec e bergamotto. Fresco, agrumato e misterioso come un'eclissi.",
+    "Masti-Kaz": "Gin, agave e Mastika greca. Il nome dice tutto: se non ti piace, masti-cazzi.",
+    "Mr. Hyde": "Campari, vermouth e assenzio. La parte oscura che uscirà dopo averlo bevuto.",
+    "Negroni di Lele": "Bitter, Tanqueray e Barolo Chinato. La ricetta speciale del capo. Ordinalo solo se vuoi ingraziarti Lele.",
+    "Scozzese": "Campari e Whisky. Il Negroni incontra la Scozia. Un connubio ruvido ma affascinante.",
+    "Serenade": "Rum, amaretto e pompelmo. Una dolce melodia che nasconde una forte gradazione.",
+    "Follia Discreta": "Rum, cherry e limone. Un tocco di dolcezza fruttata per nascondere la follia della serata.",
+    "Piccolo Diavolo": "Gin, rum e triple sec. Un cocktail ingannevole che ti accenderà la serata.",
+    "Black Caipiroska": "Vodka, lime e liquirizia nera. Il nero che ti conquisterà.",
+    "Black Mojito": "Mojito con liquirizia. Il classico cubano si tinge di nero e mistero.",
+    "Supreme Mojito": "Mojito con assenzio. Se il rum non ti bastava a farti sognare, l'assenzio farà il resto.",
+    "Mojito allo Zenzero": "Mojito con zenzero e ginger beer. Una sferzata piccante per risvegliare i sensi.",
     "Moscow Mule": "Moscow Mule. Il drink dei modaioli servito nella tazza di rame (che speriamo di non dover contare a fine serata).",
+    "London Mule": "Gin e ginger beer con rosmarino. Ottimo per sentirti in un giardino botanico di Londra anziché al pub.",
+    "Jamaican Mule": "Rum scuro e zenzero. Praticamente una vacanza nei Caraibi ma senza spiaggia.",
+    "Kentucky Mule": "Bourbon, zenzero e salvia. La versione del sud degli Stati Uniti. Manca solo il cappello da cowboy.",
+    "Tequila Mule": "Tequila e zenzero. Il Messico incontra il Silence. Preparati a ballare sul tavolo.",
+    "Napoleon Mule": "Chartreuse, mela verde e zenzero. Agrumato ed imperiale.",
+    "L'Olandese": "Petrus, Campari e ginger beer. Amaro, forte ed olandese. Solo per stomaci d'acciaio.",
+    "Penicillina": "Whisky, zenzero e agave. Il rimedio medico preferito dal Silence per ogni delusione amorosa.",
+    "Milano Bogotà": "Campari, Mezcal e Amaro Zucca. Un ponte italo-colombiano che ti farà viaggiare senza passaporto.",
+    "President": "Rum, lime e agave. Il cocktail dei presidenti, o di chi vuole sentirsi tale per una sera.",
     // Analcolici
-    "Virgin Mojito": "Mojito analcolico. Praticamente una limonata costosa con della menta deludente. Contento tu...",
-    "Crodino": "Crodino. L'analcolico biondo. Ottimo se devi guidare, o se hai dodici anni.",
-    "Bibite in lattina (Coca Cola, Fanta, Sprite)": "Una lattina di Coca Cola. Praticamente sei l'autista designato della serata, condoglianze.",
-    "Acqua Minerale (Naturale / Frizzante)": "Acqua. Sei venuto al Silence per ordinare dell'acqua. Lele ti ha già cancellato dalla lista dei clienti graditi."
+    "Lemonsoda": "Lemonsoda classica. Se volevi una gassosa fresca potevi prenderla al supermercato, ma ehi, qui c'è l'atmosfera.",
+    "Acqua Tonica": "Acqua tonica liscia. Molto inglese, molto amara, molto deludente senza gin.",
+    "Ginger Ale": "Ginger ale. Dolce e frizzante, ottimo per far finta di bere uno spritz senza alcol.",
+    "Ginger Beer": "Zenzero piccante analcolico. Ottimo per bruciarsi la gola in modo sano.",
+    "Succhi di Frutta": "Succo di frutta al pub. Ti senti un bambino all'asilo o sei a dieta di zuccheri?",
+    "Acqua": "Acqua. Sei venuto al Silence per ordinare dell'acqua. Lele ti ha già cancellato dalla lista dei clienti graditi."
 };
 
 const fallbackComments = {
@@ -242,20 +312,31 @@ const fallbackComments = {
     "Vini Bianchi": "Un bianco freddo. Ottimo se vuoi far finta di essere a un aperitivo elegante a Capri anziché a Bari.",
     "Vini Rosati": "Vino rosato. L'indecisione fatta bevanda: non è rosso, non è bianco. Un po' come il tuo orientamento stasera.",
     "Bollicine": "Bollicine. Perché stasera c'è da festeggiare... o da affogare i dispiaceri in modo frizzante.",
+    "Vini Liquorosi": "Un vino dolce forte per finire la serata in dolcezza alcolica. Attento che incolla la bocca.",
     "Liquori": "Un digestivo. La via più breve per iniziare a parlare correntemente lingue che non conosci.",
     "Cocktails": "Un cocktail. Preparato con ghiaccio in abbondanza per mascherare quanto poco alcol ci abbiamo messo.",
     "Analcolici": "Un drink analcolico. Il Silence si riserva il diritto di guardarti con estrema disapprovazione mentre lo consumi."
 };
 
 function openDecisionMaker() {
-    const items = Array.from(document.querySelectorAll('.menu-item'));
-    if (items.length === 0) return;
-
     const overlay = document.getElementById('decisionModal');
     if (!overlay) return;
     
     overlay.classList.add('active');
+    
+    // Show step 1 (choice) and hide step 2 (result)
+    document.getElementById('decisionStep1').style.display = 'block';
+    document.getElementById('decisionStep2').style.display = 'none';
+}
 
+function selectDecisionType(type) {
+    selectedDecisionType = type;
+    
+    // Hide step 1 and show step 2
+    document.getElementById('decisionStep1').style.display = 'none';
+    const step2 = document.getElementById('decisionStep2');
+    step2.style.display = 'block';
+    
     const modalTitle = document.getElementById('modalTitle');
     const modalResultCard = document.getElementById('modalResultCard');
     
@@ -280,13 +361,46 @@ function openDecisionMaker() {
         document.head.appendChild(style);
     }
 
+    // Configure the Retry button to call selectDecisionType again with same type
+    const retryBtn = document.getElementById('btnRetryDecision');
+    if (retryBtn) {
+        retryBtn.onclick = () => selectDecisionType(type);
+    }
+
     setTimeout(() => {
-        const randomItem = items[Math.floor(Math.random() * items.length)];
+        const allItems = Array.from(document.querySelectorAll('.menu-item'));
+        if (allItems.length === 0) {
+            modalResultCard.innerHTML = "<p>Nessun elemento disponibile nel menù.</p>";
+            return;
+        }
+
+        // Filter items based on selected type
+        const filteredItems = allItems.filter(item => {
+            const section = item.closest('.menu-section');
+            if (!section) return false;
+            
+            const sectionId = section.id;
+            const foodSections = ['section-stuzzicheria', 'section-appetizer', 'section-maxi-toast', 'section-dolci'];
+            const isFood = foodSections.includes(sectionId);
+            
+            if (type === 'food') {
+                return isFood;
+            } else {
+                return !isFood; // Everything else is drink
+            }
+        });
+
+        if (filteredItems.length === 0) {
+            modalResultCard.innerHTML = "<p>Nessun elemento corrispondente alla categoria selezionata.</p>";
+            return;
+        }
+
+        const randomItem = filteredItems[Math.floor(Math.random() * filteredItems.length)];
         
         let nameEl = randomItem.querySelector('.item-title h3') || randomItem.querySelector('.stuzzicheria-title') || randomItem.querySelector('h3');
         let name = nameEl ? nameEl.innerText : "Prodotto Misterioso";
         
-        // Clean name for key lookup
+        // Clean name for key lookup (remove tags like "Lattina", "Senza Glutine", etc.)
         let cleanName = name.replace(/Senza Glutine|Senza Lattosio|Bio|BIO|Lattina|Analcolica|Special/gi, '').replace(/\s+/g, ' ').trim();
 
         let priceEl = randomItem.querySelector('.item-price') || randomItem.querySelector('.stuzzicheria-box span.text-red-500') || randomItem.querySelector('span.text-red-500');
@@ -319,6 +433,11 @@ function openDecisionMaker() {
             </div>
         `;
     }, 1200);
+}
+
+function resetDecisionMaker() {
+    document.getElementById('decisionStep1').style.display = 'block';
+    document.getElementById('decisionStep2').style.display = 'none';
 }
 
 function closeDecisionMaker() {
