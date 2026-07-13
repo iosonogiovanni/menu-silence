@@ -7,7 +7,7 @@
     <!-- FontAwesome per Icone -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Link al file di stile esterno con cache-busting -->
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -1349,6 +1349,13 @@
             </div>
         </section>
         
+        <!-- SEZIONE DI ACCESSO ALLA SFIDA -->
+        <div style="margin-top: 50px; text-align: center; padding: 0 20px;">
+            <button onclick="toggleChallengeMode(true)" class="btn-brutal challenge-btn" style="background: #991b1b; color: #fff; border-color: #fff; font-size: 1.1rem; padding: 15px 30px; box-shadow: 6px 6px 0px #000; text-transform: uppercase; font-family: 'Space Grotesk', sans-serif; font-weight: 700; cursor: pointer;">
+                Sfida il SILENCE 🎲
+            </button>
+        </div>
+
         <!-- FOOTER CON LINK INSTAGRAM -->
         <footer style="margin-top: 50px; padding: 30px 20px; text-align: center; border-top: 2px solid #ef4444; background: rgba(0, 0, 0, 0.4);">
             <a href="https://www.instagram.com/mi_trovo_al_silence?igsh=Z2FreGZrbjk2emo5" target="_blank" class="instagram-link">
@@ -1358,6 +1365,56 @@
         </footer>
         
     </main>
+
+    <!-- SCHERMATA DI GIOCO "SFIDA IL SILENCE" -->
+    <div id="challengeScreen" class="challenge-screen hidden-view">
+        <div class="challenge-container">
+            <!-- Pulsante Torna al Menu -->
+            <button onclick="toggleChallengeMode(false)" class="btn-brutal btn-back"><i class="fa-solid fa-arrow-left"></i> Torna al Menu</button>
+            
+            <h1 class="challenge-main-title">Sfida Lele, senza farlo bestemmiare</h1>
+            
+            <div class="challenge-grid">
+                <!-- SEZIONE 1: Sfida l'argomento -->
+                <div class="challenge-card">
+                    <h2 class="card-title"><i class="fa-solid fa-comments"></i> Sfida l'argomento</h2>
+                    <p class="card-desc">Clicca per estrarre un argomento casuale e sfida Lele al bancone su quel tema.</p>
+                    
+                    <button onclick="generateRandomTopic()" class="btn-brutal btn-action"><i class="fa-solid fa-shuffle"></i> Estrai Argomento</button>
+                    
+                    <div id="topicOutputCard" class="output-card" style="display: none;">
+                        <span id="topicCategory" class="output-category">Categoria</span>
+                        <p id="topicText" class="output-text">Argomento...</p>
+                    </div>
+                </div>
+                
+                <!-- SEZIONE 2: Il Libro delle (Non) Risposte di Lele -->
+                <div class="challenge-card">
+                    <h2 class="card-title"><i class="fa-solid fa-book-open"></i> Libro delle (Non) Risposte</h2>
+                    <p class="card-desc">Pensa a una domanda, concentrati e scopri il verdetto di Lele.</p>
+                    
+                    <!-- Bottone Iniziale -->
+                    <button id="btnStartQuestion" onclick="startQuestionCountdown()" class="btn-brutal btn-action"><i class="fa-solid fa-brain"></i> Pensa a una domanda e clicca qui</button>
+                    
+                    <!-- Countdown (inizialmente nascosto) -->
+                    <div id="countdownBox" class="countdown-box" style="display: none;">
+                        <div class="countdown-spinner"><i class="fa-solid fa-circle-notch fa-spin"></i></div>
+                        <span id="countdownText" class="countdown-text">Concentrati... 5</span>
+                    </div>
+                    
+                    <!-- Bottone Sentenza (inizialmente nascosto) -->
+                    <button id="btnRevealSentence" onclick="revealSentence()" class="btn-brutal btn-action btn-sentenza" style="display: none; background: #991b1b; color: #fff; border-color: #fff;"><i class="fa-solid fa-scroll"></i> Scopri la sentenza</button>
+                    
+                    <!-- Output Risposta (inizialmente nascosto) -->
+                    <div id="sentenceOutputCard" class="output-card" style="display: none;">
+                        <strong style="color: #ef4444; font-family: 'Space Grotesk', sans-serif; display: block; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.05em;"><i class="fa-solid fa-comment-dots"></i> Lele sentenzia:</strong>
+                        <p id="sentenceText" class="output-text">Risposta...</p>
+                        <button onclick="resetBookOfAnswers()" class="btn-brutal btn-reset" style="margin-top: 15px; font-size: 0.75rem; padding: 5px 10px;"><i class="fa-solid fa-arrow-rotate-left"></i> Fai un'altra domanda</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- INTERFACCIA DEL DECISORE CASUALE (MODALE) -->
     <div class="modal-overlay" id="decisionModal">
@@ -1396,6 +1453,6 @@
     </div>
 
     <!-- Collegamento al codice logico JavaScript con cache-busting -->
-    <script src="script.js?v=8"></script>
+    <script src="script.js?v=10"></script>
 </body>
 </html>

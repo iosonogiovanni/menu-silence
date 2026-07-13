@@ -446,3 +446,161 @@ function closeDecisionMaker() {
         overlay.classList.remove('active');
     }
 }
+
+// Challenge mode variables and state
+const challengeTopics = {
+    "Alcolici e Bar": [
+        "Il ghiaccio tritato come crimine contro l'umanità.",
+        "Perché il cliente non ha mai ragione, soprattutto dopo la mezzanotte.",
+        "La geopolitica del Mezcal vs Gin Tonic: chi vincerà la guerra dei banconi?",
+        "L'uso dello shaker a due mani: arte scenica o semplice esibizionismo?",
+        "Il bicchiere caldo per la birra: la fine dei rapporti civili."
+    ],
+    "Scienza e Tecnologia": [
+        "Le proprietà miracolose del grafene (e perché non salverà comunque la serata).",
+        "La fisica quantistica applicata al galleggiamento del ghiaccio nel cocktail.",
+        "Perché l'intelligenza artificiale non saprà mai dosare il gin come si deve.",
+        "I cookie internet e perché sono meno digeribili di quelli al cioccolato."
+    ],
+    "Geopolitica e Attualità": [
+        "L'impatto economico dell'inflazione sul prezzo delle noccioline da bar.",
+        "Confini terrestri e dispute territoriali assurde che potremmo risolvere a braccio di ferro.",
+        "Le dinamiche sociali del tavolo dei single vs il tavolo degli spiantati.",
+        "La globalizzazione del luppolo e l'imperialismo delle IPA artigianali."
+    ],
+    "Arte, Cinema e Musica": [
+        "Il minimalismo nell'arte contemporanea vs il minimalismo nei cocktail.",
+        "Perché i sequel dei film anni '80 rovinano l'infanzia e la digestione.",
+        "L'esatta correlazione tra la playlist del bar e la qualità della vita dell'avventore.",
+        "Perché il neorealismo italiano spiega perfettamente l'ansia da pre-ordinazione."
+    ]
+};
+
+const leleAnswers = [
+    "Ci l'ava arròst la salsìzz?",
+    "Ma non è che... stai chiedendo una cosa incredibilmente stupida?",
+    "Ma non è che... faresti meglio a farti i fatti tuoi?",
+    "Pagare e sorridere.",
+    "La risposta è dentro di te. E, fidati, è meglio che rimanga lì.",
+    "C'è una probabilità del 99% che tu stia per fare una colossale sciocchezza. Ma ehi, io vendo solo da bere.",
+    "Sei serio? Concentrati su qualcosa di più fattibile.",
+    "Nel dubbio ordina, che a pensare ti viene solo mal di testa.",
+    "Se continui a fare domande del genere, stasera bevi solo acqua del rubinetto.",
+    "La risposta è no. Ora lascia spazio a chi ha davvero sete.",
+    "Solo se mi paghi il doppio.",
+    "Secondo me hai già bevuto abbastanza per stasera.",
+    "Fidati del gestore: lascia perdere e bevi."
+];
+
+let countdownInterval = null;
+
+function toggleChallengeMode(show) {
+    const header = document.querySelector('header');
+    const main = document.querySelector('main');
+    const challengeScreen = document.getElementById('challengeScreen');
+    
+    if (show) {
+        header.classList.add('hidden-view');
+        main.classList.add('hidden-view');
+        challengeScreen.classList.remove('hidden-view');
+        setTimeout(() => {
+            challengeScreen.classList.add('active-view');
+        }, 20);
+        window.scrollTo(0, 0);
+    } else {
+        header.classList.remove('hidden-view');
+        main.classList.remove('hidden-view');
+        challengeScreen.classList.remove('active-view');
+        setTimeout(() => {
+            challengeScreen.classList.add('hidden-view');
+        }, 350);
+        window.scrollTo(0, 0);
+        resetChallengeState();
+    }
+}
+
+function resetChallengeState() {
+    // Reset Sezione 1
+    const topicOutput = document.getElementById('topicOutputCard');
+    if (topicOutput) topicOutput.style.display = 'none';
+    
+    // Reset Sezione 2
+    resetBookOfAnswers();
+}
+
+function generateRandomTopic() {
+    const categories = Object.keys(challengeTopics);
+    const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+    const topicsList = challengeTopics[randomCategory];
+    const randomTopic = topicsList[Math.floor(Math.random() * topicsList.length)];
+    
+    const outputCard = document.getElementById('topicOutputCard');
+    const categorySpan = document.getElementById('topicCategory');
+    const topicP = document.getElementById('topicText');
+    
+    if (categorySpan && topicP && outputCard) {
+        categorySpan.innerText = randomCategory;
+        topicP.innerText = `"${randomTopic}"`;
+        outputCard.style.display = 'block';
+    }
+}
+
+function startQuestionCountdown() {
+    const btnStart = document.getElementById('btnStartQuestion');
+    const countdownBox = document.getElementById('countdownBox');
+    const countdownText = document.getElementById('countdownText');
+    const btnReveal = document.getElementById('btnRevealSentence');
+    const outputCard = document.getElementById('sentenceOutputCard');
+    
+    if (!btnStart || !countdownBox || !countdownText || !btnReveal || !outputCard) return;
+    
+    // Disable start button
+    btnStart.style.display = 'none';
+    outputCard.style.display = 'none';
+    countdownBox.style.display = 'flex';
+    
+    let secondsLeft = 5;
+    countdownText.innerText = `Concentrati... ${secondsLeft}`;
+    
+    if (countdownInterval) clearInterval(countdownInterval);
+    
+    countdownInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft > 0) {
+            countdownText.innerText = `Concentrati... ${secondsLeft}`;
+        } else {
+            clearInterval(countdownInterval);
+            countdownBox.style.display = 'none';
+            btnReveal.style.display = 'inline-flex';
+        }
+    }, 1000);
+}
+
+function revealSentence() {
+    const btnReveal = document.getElementById('btnRevealSentence');
+    const outputCard = document.getElementById('sentenceOutputCard');
+    const sentenceText = document.getElementById('sentenceText');
+    
+    if (!btnReveal || !outputCard || !sentenceText) return;
+    
+    btnReveal.style.display = 'none';
+    
+    const randomAnswer = leleAnswers[Math.floor(Math.random() * leleAnswers.length)];
+    sentenceText.innerText = `"${randomAnswer}"`;
+    
+    outputCard.style.display = 'block';
+}
+
+function resetBookOfAnswers() {
+    if (countdownInterval) clearInterval(countdownInterval);
+    
+    const btnStart = document.getElementById('btnStartQuestion');
+    const countdownBox = document.getElementById('countdownBox');
+    const btnReveal = document.getElementById('btnRevealSentence');
+    const outputCard = document.getElementById('sentenceOutputCard');
+    
+    if (btnStart) btnStart.style.display = 'inline-flex';
+    if (countdownBox) countdownBox.style.display = 'none';
+    if (btnReveal) btnReveal.style.display = 'none';
+    if (outputCard) outputCard.style.display = 'none';
+}
