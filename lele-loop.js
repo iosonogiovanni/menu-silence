@@ -29,7 +29,7 @@
   async function start(gesture = false) {
     const sequence = ++pending;
     if (reduce.matches && !gesture) return;
-    if (!clip) clip = await preload('./lele-scritta.webp') || await preload('./Lele-occhiali-Silence.gif');
+    if (!clip) clip = await preload('./lele-neon.webp') || await preload('./Lele-riflesso-neon.gif');
     if (clip && sequence === pending && (gesture || !reduce.matches)) setPlaying(true);
   }
 
