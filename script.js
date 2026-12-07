@@ -23,7 +23,8 @@ function applyFilters() {
     items.forEach(item => {
         // Get search content
         const searchAttr = item.getAttribute('data-search') || "";
-        const matchesSearch = currentSearchQuery === "" || searchAttr.toLowerCase().includes(currentSearchQuery);
+        const haystack = normalizeMenu(searchAttr + ' ' + item.textContent);
+        const matchesSearch = currentSearchQuery.split(/\s+/).every(word => haystack.includes(word));
         
         // Get tags content
         let matchesTag = true;
@@ -90,10 +91,14 @@ function toggleQuickFilter(tag) {
     applyFilters();
 }
 
+function normalizeMenu(text) {
+    return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
 function filterMenu() {
     const searchInput = document.getElementById('menuSearch');
     if (searchInput) {
-        currentSearchQuery = searchInput.value.toLowerCase().trim();
+        currentSearchQuery = normalizeMenu(searchInput.value);
         applyFilters();
     }
 }
@@ -322,6 +327,7 @@ function openDecisionMaker() {
     const overlay = document.getElementById('decisionModal');
     if (!overlay) return;
     
+    decisionDialog.showModal();
     overlay.classList.add('active');
     
     // Show step 1 (choice) and hide step 2 (result)
@@ -367,7 +373,8 @@ function selectDecisionType(type) {
         retryBtn.onclick = () => selectDecisionType(type);
     }
 
-    setTimeout(() => {
+    clearTimeout(decisionTimer);
+    decisionTimer = setTimeout(() => {
         const allItems = Array.from(document.querySelectorAll('.menu-item'));
         if (allItems.length === 0) {
             modalResultCard.innerHTML = "<p>Nessun elemento disponibile nel menù.</p>";
@@ -376,6 +383,7 @@ function selectDecisionType(type) {
 
         // Filter items based on selected type
         const filteredItems = allItems.filter(item => {
+            if (currentTagFilter && !(item.dataset.tags || '').split(' ').includes(currentTagFilter)) return false;
             const section = item.closest('.menu-section');
             if (!section) return false;
             
@@ -436,6 +444,7 @@ function selectDecisionType(type) {
 }
 
 function resetDecisionMaker() {
+    clearTimeout(decisionTimer);
     document.getElementById('decisionStep1').style.display = 'block';
     document.getElementById('decisionStep2').style.display = 'none';
 }
@@ -443,7 +452,9 @@ function resetDecisionMaker() {
 function closeDecisionMaker() {
     const overlay = document.getElementById('decisionModal');
     if (overlay) {
+        clearTimeout(decisionTimer);
         overlay.classList.remove('active');
+        if (overlay.open) overlay.close();
     }
 }
 
